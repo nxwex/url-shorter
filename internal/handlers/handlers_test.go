@@ -11,8 +11,11 @@ import (
 )
 
 func TestHandleShorten(t *testing.T) {
+	tmpDir := t.TempDir()
+	tmpFile := tmpDir + "/test_storage.json"
+
 	app := &App{
-		Storage: storage.NewURLStorage(),
+		Storage: storage.NewURLStorage(tmpFile),
 	}
 
 	// Создаем тестовый запрос
@@ -44,8 +47,10 @@ func TestHandleShorten(t *testing.T) {
 }
 
 func TestHandleRedirect(t *testing.T) {
+	tmpDir := t.TempDir()
+	tmpFile := tmpDir + "/test_storage.json"
 	app := &App{
-		Storage: storage.NewURLStorage(),
+		Storage: storage.NewURLStorage(tmpFile),
 	}
 
 	// Добавляем тестовую ссылку

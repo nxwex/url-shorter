@@ -3,7 +3,10 @@ package storage
 import "testing"
 
 func TestURLStorage(t *testing.T) {
-	s := NewURLStorage()
+	tmpDir := t.TempDir()
+	tmpFile := tmpDir + "/test_storage.json"
+
+	s := NewURLStorage(tmpFile)
 
 	t.Run("Сохранение и получение ссылки", func(t *testing.T) {
 		short := "goog"

@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	store := storage.NewURLStorage()
+	store := storage.NewURLStorage("urls.json")
 	app := &handlers.App{Storage: store}
 
 	cfg := server.Config{
@@ -18,7 +18,7 @@ func main() {
 
 	srv := server.New(cfg, app)
 
-	log.Println("Сервис запущен на http://localhost:8080")
+	log.Printf("[DEBUG] Сервис запущен на https://wexcore.ru:8080")
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatal("Сервер упал:", err)
 	}
